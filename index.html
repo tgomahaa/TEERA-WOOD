@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة هوم | م. طارق رمضان</title>
+    <style>
+        :root {
+            --bg-dark: #0d0f12;
+            --panel-dark: #161a20;
+            --gold-bright: #ffd700;
+            --gold-gradient: linear-gradient(135deg, #f39c12 0%, #ffd700 100%);
+            --text-light: #f8fafc;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 10px;
+        }
+
+        /* الهيدر الاحترافي الفاخر */
+        header {
+            background: var(--panel-dark);
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* البانر الترحيبي */
+        .hero-banner {
+            background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(22, 26, 32, 0.95)), 
+                        url('https://picsum.photos') center center/cover;
+            padding: 40px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 4px solid var(--gold-bright);
+        }
+
+        .hero-banner h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .hero-banner p {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* قسم الذكاء الاصطناعي الفاخر */
+        .ai-luxury-section {
+            background: linear-gradient(135deg, #1e2530 0%, #11141a 100%);
+            border-radius: 16px;
+            padding: 25px 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .ai-luxury-section h2 {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .ai-luxury-section h2 span {
+            color: var(--gold-bright);
+        }
+
+        .ai-luxury-section p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .ai-search-box {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 6px;
+            align-items: center;
+        }
+
+        .ai-search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 15px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .ai-search-box input::placeholder {
+            color: #64748b;
+        }
+
+        .ai-submit-btn {
+            background: var(--gold-gradient);
+            color: #0d0f12;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .section-heading {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 20px 10px;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* شبكة الأقسام المعمارية */
+        .grid-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .luxury-card {
+            background: var(--panel-dark);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-visual {
+            height: 150px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .img-bedroom { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-living { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-salon { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-dining { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-kitchen { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+
+        .card-body {
+            padding: 20px;
+            text-align: right;
+        }
+
+        .card-body h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .luxury-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: var(--gold-gradient);
+            color: #0d0f12;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهوية الفاخرة -->
+    <header>
+        <div class="brand-title">أناقة هوم الأثاث الذكي</div>
+        <div class="brand-sub">رؤية وتنفيذ: م. طارق رمضان</div>
+    </header>
+
+    <!-- البانر الرئيسي للموقع -->
+    <section class="hero-banner">
+        <h1>صناعة الأثاث برؤية معمارية</h1>
+        <p>مجموعات حصرية من الأثاث المودرن المصمم خصيصاً ليناسب مساحاتك ويوفر أعلى مستويات الرفاهية والذكاء.</p>
+    </section>
+
+    <!-- قسم مستشار الذكاء الاصطناعي الفاخر المضاف حديثاً -->
+    <section class="ai-luxury-section">
+        <h2>✨ مستشار الديكور المعتمد على <span>AI</span></h2>
+        <p>اكتب أبعاد غرفتك أو الألوان المفضلة لديك، وسيقترح لك مهندسنا الآلي الموديل الأنسب فوراً.</p>
+        <div class="ai-search-box">
+            <input type="text" placeholder="مثال: غرفتي ضيقة ولونها بيج، ماذا تقترح؟">
+            <button class="ai-submit-btn" onclick="alert('جاري تحليل المساحة والألوان بواسطة الذكاء الاصطناعي لمتجر م. طارق...')">استشارة</button>
+        </div>
+    </section>
+
+    <div class="section-heading">صالة العرض الرقمية</div>
+
+    <!-- شبكة عرض المجموعات والأقسام -->
+    <div class="grid-container">
+        
+        <!-- قسم غرف النوم -->
+        <div class="luxury-card">
+            <div class="card-visual img-bedroom"></div>
+            <div class="card-body">
+                <h3>مجموعة غرف النوم</h3>
+                <p>أسرة وخزائن ملابس ذكية مدمجة بإضاءات مخفية وحلول استغلال المساحة المبتكرة.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم الأنتريه -->
+        <div class="luxury-card">
+            <div class="card-visual img-living"></div>
+            <div class="card-body">
+                <h3>الأنتريهات العصرية</h3>
+                <p>تشكيلات جلوس مودرن تجمع الأقمشة الفازلين المقاومة للبقع وتصاميم الهياكل المريحة.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم الصالون -->
+        <div class="luxury-card">
+            <div class="card-visual img-salon"></div>
+            <div class="card-body">
+                <h3>الصالونات الفاخرة</h3>
+                <p>أناقة اللمسات الكلاسيكية مدمجة بالتصميم المودرن لتعكس واجهة مشرفة لاستقبال ضيوفك.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم السفرة -->
+        <div class="luxury-card">
+            <div class="card-visual img-dining"></div>
+            <div class="card-body">
+                <h3>مجموعات السفرة</h3>
+                <p>طاولات ممتدة وكراسي مريحة بتشطيبات رخامية وخشبية تضفي فخامة على غرفة الطعام.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم المطبخ -->
+        <div class="luxury-card">
+            <div class="card-visual img-kitchen"></div>
+            <div class="card-body">
+                <h3>المطابخ الذكية</h3>
+                <p>وحدات تخزين هيدروليكية بتوزيع هندسي يضمن لك الراحة والسرعة وسهولة الوصول.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة هوم | م. طارق رمضان</title>
+    <style>
+        :root {
+            --bg-dark: #0d0f12;
+            --panel-dark: #161a20;
+            --gold-bright: #ffd700;
+            --gold-gradient: linear-gradient(135deg, #f39c12 0%, #ffd700 100%);
+            --text-light: #f8fafc;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 10px;
+        }
+
+        /* الهيدر الاحترافي الفاخر */
+        header {
+            background: var(--panel-dark);
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* البانر الترحيبي */
+        .hero-banner {
+            background: linear-gradient(rgba(13, 15, 18, 0.8), rgba(22, 26, 32, 0.95)), 
+                        url('https://picsum.photos') center center/cover;
+            padding: 40px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--gold-bright);
+        }
+
+        .hero-banner h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .hero-banner p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .section-heading {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 20px 10px;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* شبكة الأقسام المعمارية المتطورة */
+        .grid-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* تصميم الكارت الفاخر */
+        .luxury-card {
+            background: var(--panel-dark);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* مساحة الصورة الملونة والملفتة في أعلى الكارت */
+        .card-visual {
+            height: 150px;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* تلوين الخلفيات بدقة بصرية عالية وملفتة */
+        .img-bedroom { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-living { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-salon { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-dining { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+        .img-kitchen { background-image: linear-gradient(to bottom, transparent, var(--panel-dark)), url('https://picsum.photos'); }
+
+        .card-body {
+            padding: 20px;
+            text-align: right;
+        }
+
+        .card-body h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* زر مضيء وملفت جداً للتفاعل */
+        .luxury-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: var(--gold-gradient);
+            color: #0d0f12;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.25);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهوية الملكية للمهندس طارق رمضان -->
+    <header>
+        <div class="brand-title">أناقة هوم الأثاث الذكي</div>
+        <div class="brand-sub">رؤية وتنفيذ: م. طارق رمضان</div>
+    </header>
+
+    <!-- البانر الرئيسي للموقع -->
+    <section class="hero-banner">
+        <h1>صناعة الأثاث برؤية معمارية</h1>
+        <p>مجموعات حصرية من الأثاث المودرن المصمم خصيصاً ليناسب مساحاتك ويوفر أعلى مستويات الرفاهية والذكاء.</p>
+    </section>
+
+    <div class="section-heading">صالة العرض الرقمية</div>
+
+    <!-- شبكة عرض المجموعات والأقسام -->
+    <div class="grid-container">
+        
+        <!-- قسم غرف النوم -->
+        <div class="luxury-card">
+            <div class="card-visual img-bedroom"></div>
+            <div class="card-body">
+                <h3>مجموعة غرف النوم</h3>
+                <p>أسرة وخزائن ملابس ذكية مدمجة بإضاءات مخفية وحلول استغلال المساحة المبتكرة.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم الأنتريه -->
+        <div class="luxury-card">
+            <div class="card-visual img-living"></div>
+            <div class="card-body">
+                <h3>الأنتريهات العصرية</h3>
+                <p>تشكيلات جلوس مودرن تجمع الأقمشة الفازلين المقاومة للبقع وتصاميم الهياكل المريحة.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم الصالون -->
+        <div class="luxury-card">
+            <div class="card-visual img-salon"></div>
+            <div class="card-body">
+                <h3>الصالونات الفاخرة</h3>
+                <p>أناقة اللمسات الكلاسيكية مدمجة بالتصميم المودرن لتعكس واجهة مشرفة لاستقبال ضيوفك.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم السفرة -->
+        <div class="luxury-card">
+            <div class="card-visual img-dining"></div>
+            <div class="card-body">
+                <h3>مجموعات السفرة</h3>
+                <p>طاولات ممتدة وكراسي مريحة بتشطيبات رخامية وخشبية تضفي فخامة على غرفة الطعام.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+        <!-- قسم المطبخ -->
+        <div class="luxury-card">
+            <div class="card-visual img-kitchen"></div>
+            <div class="card-body">
+                <h3>المطابخ الذكية</h3>
+                <p>وحدات تخزين هيدروليكية بتوزيع هندسي يضمن لك الراحة والسرعة وسهولة الوصول.</p>
+                <a href="#" class="luxury-btn">تصفح الكتالوج الفاخر</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة هوم | م. طارق رمضان</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --light: #f8fafc;
+            --dark: #020617;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* شريط علوي مميز وجذاب */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo span {
+            color: #f59e0b; /* لون ذهبي مضيء */
+            font-size: 16px;
+            display: block;
+            font-weight: 600;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* واجهة ترحيبية ملفتة ومتحركة بالألوان */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), 
+                        url('https://picsum.photos') no-repeat center center/cover;
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            border-bottom: 5px solid #f59e0b;
+        }
+
+        .hero h1 { font-size: 30px; margin-bottom: 10px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+        .hero p { font-size: 16px; color: #f1f5f9; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
+
+        .sections-title {
+            text-align: center;
+            margin: 25px 0;
+            color: #1e293b;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        /* حاوية الأقسام */
+        .categories-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 0 15px 40px 15px;
+        }
+
+        /* كارت القسم بألوان خلفية متدرجة وملفتة جداً وصور مدمجة سريعة */
+        .category-card {
+            position: relative;
+            height: 160px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        /* ألوان خلفيات متدرجة مبهجة وملفتة جداً مع روابط صور بديلة سريعة */
+        .cat-bedroom { 
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.75), rgba(157, 23, 77, 0.85)), 
+                        url('https://picsum.photos'); 
+        }
+        .cat-living { 
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.75), rgba(30, 58, 138, 0.85)), 
+                        url('https://picsum.photos'); 
+        }
+        .cat-salon { 
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.75), rgba(88, 28, 135, 0.85)), 
+                        url('https://picsum.photos'); 
+        }
+        .cat-dining { 
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.75), rgba(6, 78, 59, 0.85)), 
+                        url('https://picsum.photos'); 
+        }
+        .cat-kitchen { 
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.75), rgba(154, 52, 18, 0.85)), 
+                        url('https://picsum.photos'); 
+        }
+
+        .category-content {
+            text-align: center;
+            z-index: 2;
+            color: white;
+            padding: 10px;
+        }
+
+        .category-content h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .category-btn {
+            display: inline-block;
+            padding: 8px 24px;
+            background: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهوية المحدثة للمهندس طارق رمضان -->
+    <header>
+        <div class="logo">أناقة هوم <span>تصميم: م. طارق رمضان</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>أثاث مودرن برؤية معمارية ذكية</h1>
+        <p>تصاميم راقية تجمع الفخامة واستغلال المساحات</p>
+    </section>
+
+    <h2 class="sections-title">تصفح الأقسام الرئيسية</h2>
+
+    <div class="categories-container">
+        
+        <!-- غرف النوم - التدرج الوردي المضيء -->
+        <div class="category-card cat-bedroom">
+            <div class="category-content">
+                <h2>غرف النوم</h2>
+                <a href="#" class="category-btn">عرض الموديلات</a>
+            </div>
+        </div>
+
+        <!-- الانتريه - التدرج الأزرق الحيوي -->
+        <div class="category-card cat-living">
+            <div class="category-content">
+                <h2>الأنتريهات العصرية</h2>
+                <a href="#" class="category-btn">عرض الموديلات</a>
+            </div>
+        </div>
+
+        <!-- الصالون - التدرج البنفسجي الفاخر -->
+        <div class="category-card cat-salon">
+            <div class="category-content">
+                <h2>الصالونات الفاخرة</h2>
+                <a href="#" class="category-btn">عرض الموديلات</a>
+            </div>
+        </div>
+
+        <!-- السفرة - التدرج الأخضر الزمردي -->
+        <div class="category-card cat-dining">
+            <div class="category-content">
+                <h2>غرف السفرة</h2>
+                <a href="#" class="category-btn">عرض الموديلات</a>
+            </div>
+        </div>
+
+        <!-- المطبخ - التدرج البرتقالي الناري الملفت -->
+        <div class="category-card cat-kitchen">
+            <div class="category-content">
+                <h2>المطابخ الذكية</h2>
+                <a href="#" class="category-btn">عرض الموديلات</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة هوم | م. طارق رمضان</title>
+    <style>
+        :root {
+            --primary: #1a252f;
+            --accent: #b8860b;
+            --light: #f9f9f9;
+            --dark: #111111;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* شريط التنقل العلوي */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-size: 14px;
+            display: block;
+            font-weight: normal;
+            margin-top: 2px;
+        }
+
+        /* الواجهة الترحيبية */
+        .hero {
+            background: linear-gradient(rgba(26, 37, 47, 0.6), rgba(26, 37, 47, 0.6)), 
+                        url('https://unsplash.com') no-repeat center center/cover;
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 { font-size: 32px; margin-bottom: 10px; }
+        .hero p { font-size: 16px; margin-bottom: 20px; opacity: 0.9; }
+
+        /* عنوان الأقسام */
+        .sections-title {
+            text-align: center;
+            margin: 30px 0 20px 0;
+            color: var(--primary);
+            font-size: 24px;
+            position: relative;
+        }
+        .sections-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 30px;
+            border-bottom: 3px solid var(--accent);
+            margin: 0 auto;
+        }
+
+        /* حاوية الأقسام الرئيسية */
+        .categories-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 0 15px 40px 15px;
+        }
+
+        /* كارت القسم مع الخلفية الهيدروليكية المخصصة */
+        .category-card {
+            position: relative;
+            height: 180px;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* تعيين الخلفيات المودرن الحقيقية لكل قسم بالتوالي */
+        .cat-bedroom { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.45)), url('https://unsplash.com'); }
+        .cat-living { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.45)), url('https://unsplash.com'); }
+        .cat-salon { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.45)), url('https://unsplash.com'); }
+        .cat-dining { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.45)), url('https://unsplash.com'); }
+        .cat-kitchen { background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.45)), url('https://unsplash.com'); }
+
+        .category-content {
+            text-align: center;
+            z-index: 2;
+            color: white;
+        }
+
+        .category-content h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .category-btn {
+            display: inline-block;
+            padding: 6px 18px;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .category-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل بهويتك الجديدة -->
+    <header>
+        <div class="logo">أناقة هوم <span>تطوير: م. طارق رمضان</span></div>
+    </header>
+
+    <!-- واجهة المتجر الرئيسية المعاصرة -->
+    <section class="hero">
+        <h1>أثاث مودرن برؤية معمارية الذكية</h1>
+        <p>تصاميم راقية تجمع الفخامة واستغلال المساحات</p>
+    </section>
+
+    <h2 class="sections-title">تصفح الأقسام الرئيسية</h2>
+
+    <!-- حاوية عرض الأقسام الخمسة بالخلفيات والصور المودرن -->
+    <div class="categories-container">
+        
+        <!-- قسم غرف النوم -->
+        <div class="category-card cat-bedroom">
+            <div class="category-content">
+                <h2>قسم غرف النوم</h2>
+                <a href="#" class="category-btn">استكشف المجموعة</a>
+            </div>
+        </div>
+
+        <!-- قسم الأنتريه -->
+        <div class="category-card cat-living">
+            <div class="category-content">
+                <h2>قسم الأنتريهات العصرية</h2>
+                <a href="#" class="category-btn">استكشف المجموعة</a>
+            </div>
+        </div>
+
+        <!-- قسم الصالون -->
+        <div class="category-card cat-salon">
+            <div class="category-content">
+                <h2>قسم الصالونات الفاخرة</h2>
+                <a href="#" class="category-btn">استكشف المجموعة</a>
+            </div>
+        </div>
+
+        <!-- قسم السفرة -->
+        <div class="category-card cat-dining">
+            <div class="category-content">
+                <h2>قسم غرف السفرة</h2>
+                <a href="#" class="category-btn">استكشف المجموعة</a>
+            </div>
+        </div>
+
+        <!-- قسم المطبخ -->
+        <div class="category-card cat-kitchen">
+            <div class="category-content">
+                <h2>قسم المطابخ الذكية</h2>
+                <a href="#" class="category-btn">استكشف المجموعة</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر أناقة هوم</title>
+    <style>
+        :root { --primary: #2c3e50; --accent: #8e44ad; --light: #f8f9fa; --dark: #1a1a1a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background-color: var(--light); color: var(--dark); padding: 20px; }
+        header { background: white; padding: 20px; display: flex; justify-content: space-between; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo { font-size: 20px; font-weight: bold; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        .hero { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 20px; }
+        .hero h1 { font-size: 28px; color: var(--primary); margin-bottom: 15px; }
+        .hero p { margin-bottom: 20px; color: #555; }
+        .btn { display: inline-block; padding: 10px 25px; background: var(--accent); color: white; text-decoration: none; border-radius: 20px; font-weight: bold; }
+        .ai-section { background: li
